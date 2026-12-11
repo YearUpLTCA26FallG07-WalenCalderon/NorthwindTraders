@@ -1,6 +1,7 @@
-package com.pluralsight;
+package com.pluralsight.Data;
 
 import com.pluralsight.Models.Product;
+import com.pluralsight.UI.UserInterface;
 import org.apache.commons.dbcp2.BasicDataSource;
 
 import java.math.BigDecimal;
@@ -57,4 +58,12 @@ public class ProductDAO {
     }
 
 
+    public static class Main {
+
+        public static void main(String[] args){
+            UserInterface ui = new UserInterface();
+            ui.start();
+    }
+
+    }
 }

@@ -1,10 +1,8 @@
 package com.pluralsight;
 
 public class Main {
+    public static void main(String[] args) {
 
-    public static void main(String[] args){
-        UserInterface ui = new UserInterface();
-        ui.start();
-}
+    }
 
 }
