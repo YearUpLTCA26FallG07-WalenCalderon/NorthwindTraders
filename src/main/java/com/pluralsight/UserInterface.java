@@ -1,7 +1,7 @@
 package com.pluralsight;
 
-import com.pluralsight.models.Film;
-import org.apache.commons.dbcp2.BasicDataSource;
+import com.pluralsight.Models.Product;
+
 
 import java.util.List;
 
@@ -9,11 +9,11 @@ public class UserInterface {
 
     public void start() {
 
-        FilmDAO filmDAO = new FilmDAO();
+        ProductDAO productDAO = new ProductDAO();
 
         try{
 
-            List<Film> myFilms = filmDAO.getFilms();
+            List<Product> myFilms = productDAO.getProducts();
             myFilms.forEach(System.out::println);
         }
         catch (Exception e){
