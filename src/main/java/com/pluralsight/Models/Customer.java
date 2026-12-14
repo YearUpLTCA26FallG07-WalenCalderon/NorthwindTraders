@@ -12,7 +12,7 @@ public class Customer {
         this.companyName = companyName;
         this.city = city;
         this.country = country;
-        Phone = phone;
+        this.Phone = phone;
     }
 
 

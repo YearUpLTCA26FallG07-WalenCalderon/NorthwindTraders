@@ -11,9 +11,6 @@ public class Product {
     public Product(int productId, String productName, BigDecimal unitPrice, int unitsInStock) {
         this.productId = productId;
         this.productName = productName;
-
-
-
         this.unitPrice = unitPrice;
         this.unitsInStock = unitsInStock;
     }

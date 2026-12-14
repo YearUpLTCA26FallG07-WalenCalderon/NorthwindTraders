@@ -26,14 +26,10 @@ public class ProductDAO {
                 FROM northwind.products;
                 """;
 
-        BasicDataSource basicDataSource = new BasicDataSource();
-        basicDataSource.setUrl("jdbc:mysql://localhost:3306/northwind");
-        basicDataSource.setUsername("root");
-        basicDataSource.setPassword("yearup26");
-
+        DataManager dataManager = new DataManager();
         List<Product> products = null;
         try     (
-                Connection connection  = basicDataSource.getConnection();
+                Connection connection  = dataManager.getConnection();
                 PreparedStatement statement =  connection.prepareStatement(sqlAllProducts);
                 ResultSet resultset = statement.executeQuery();
                 ){
@@ -55,15 +51,5 @@ public class ProductDAO {
 
 
         return products;
-    }
-
-
-    public static class Main {
-
-        public static void main(String[] args){
-            UserInterface ui = new UserInterface();
-            ui.start();
-    }
-
     }
 }
