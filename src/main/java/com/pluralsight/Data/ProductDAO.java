@@ -1,8 +1,6 @@
 package com.pluralsight.Data;
 
 import com.pluralsight.Models.Product;
-import com.pluralsight.UI.UserInterface;
-import org.apache.commons.dbcp2.BasicDataSource;
 
 import java.math.BigDecimal;
 import java.sql.Connection;
@@ -13,6 +11,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProductDAO {
+    private DataManager dataManager;
+    public ProductDAO(DataManager dataManager) {
+        this.dataManager = dataManager;
+    }
 
     public List<Product> getProducts(){
 
@@ -21,6 +23,7 @@ public class ProductDAO {
                 SELECT
                 ProductID,
                 ProductName,
+                CategoryID,
                 UnitPrice,
                 UnitsInStock
                 FROM northwind.products;
@@ -37,9 +40,10 @@ public class ProductDAO {
                 while(resultset.next()){
                     int ProductId = resultset.getInt(1);
                     String ProductName = resultset.getString(2);
-                     BigDecimal UnitPrice =  resultset.getBigDecimal(3);
-                     int UnitsInStock =  resultset.getInt(4);
-                    Product product = new Product(ProductId,ProductName,UnitPrice,UnitsInStock);
+                    int CategoryId = resultset.getInt(3);
+                     BigDecimal UnitPrice =  resultset.getBigDecimal(4);
+                     int UnitsInStock =  resultset.getInt(5);
+                    Product product = new Product(ProductId,ProductName, CategoryId,UnitPrice,UnitsInStock);
                     products.add(product);
 
 

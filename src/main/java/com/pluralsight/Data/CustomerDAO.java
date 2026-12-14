@@ -1,10 +1,8 @@
 package com.pluralsight.Data;
 
 import com.pluralsight.Models.Customer;
-import com.pluralsight.Models.Product;
-import org.apache.commons.dbcp2.BasicDataSource;
 
-import java.math.BigDecimal;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -13,6 +11,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CustomerDAO {
+    private DataManager dataManager;
+
+    public CustomerDAO(DataManager dataManager) {
+        this.dataManager = dataManager;
+    }
 
     public List<Customer> getCustomers() {
         String sqlAllCustomers = """
@@ -30,7 +33,6 @@ public class CustomerDAO {
 
         List<Customer> customers = null;
 
-        DataManager dataManager = new DataManager();
         try     (
                 Connection connection  = dataManager.getConnection();
                 PreparedStatement statement =  connection.prepareStatement(sqlAllCustomers);

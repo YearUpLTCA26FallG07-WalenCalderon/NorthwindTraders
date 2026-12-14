@@ -5,12 +5,14 @@ import java.math.BigDecimal;
 public class Product {
     private int productId;
     private String productName;
+    private int categoryId;
     private BigDecimal unitPrice;
     private int unitsInStock;
 
-    public Product(int productId, String productName, BigDecimal unitPrice, int unitsInStock) {
+    public Product(int productId, String productName, int categoryId, BigDecimal unitPrice, int unitsInStock) {
         this.productId = productId;
         this.productName = productName;
+        this.categoryId = categoryId;
         this.unitPrice = unitPrice;
         this.unitsInStock = unitsInStock;
     }
@@ -47,6 +49,11 @@ public class Product {
     public void setUnitsInStock(int unitsInStock) {
         this.unitsInStock = unitsInStock;
     }
+
+    public int getCategoryId() {
+        return categoryId;
+    }
+    public void setCategoryId(int categoryId) {this.categoryId = categoryId;}
 
     @Override
     public String toString() {
